@@ -2,6 +2,8 @@
 
 // Fungsi untuk narik data dari FastAPI
 // Karena berjalan di dalam jaringan Docker, Next.js bisa langsung memanggil nama service 'backend'
+import AddToCartButton from "./components/AddToCartButton";
+
 async function getProducts() {
   try {
     // cache: 'no-store' biar datanya selalu update (mirip getServerSideProps di Next.js lama)
@@ -50,3 +52,17 @@ export default async function Home() {
     </main>
   );
 }
+
+{/* Di dalam loop products.map */}
+<div key={product.id} className="group border border-gray-100 p-4 bg-white">
+  <div className="w-full aspect-[3/4] bg-gray-100 mb-5 flex items-center justify-center">
+    <span className="text-gray-400 text-xs tracking-widest">VISUAL</span>
+  </div>
+  
+  <h2 className="text-lg font-medium tracking-wide">{product.name}</h2>
+  <p className="text-gray-500 text-sm mt-1 mb-3 line-clamp-2">{product.description}</p>
+  <p className="text-gray-900 font-semibold">Rp {product.price}</p>
+
+  {/* Sisipkan Tombol Beli di sini */}
+  <AddToCartButton productId={product.id} />
+</div>
