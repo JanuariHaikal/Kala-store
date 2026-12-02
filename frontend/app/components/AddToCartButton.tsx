@@ -3,6 +3,7 @@
 import { getSessionId } from "@/lib/session";
 import { useState } from "react";
 
+// optional bug (APIs call see schemas.py)
 export default function AddToCartButton({ productId }: { productId: number }) {
   const [loading, setLoading] = useState(false);
 
@@ -14,7 +15,7 @@ export default function AddToCartButton({ productId }: { productId: number }) {
       // Panggil API FastAPI melalui browser (pakai localhost/127.0.0.1)
       const res = await fetch(`http://127.0.0.1:8000/cart/${sessionId}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-type" : "Application.json" },
         body: JSON.stringify({ product_id: productId, quantity: 1 }),
       });
 
