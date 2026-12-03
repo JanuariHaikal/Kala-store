@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
 
 class ProductBase(BaseModel):
@@ -20,8 +20,8 @@ class ProductResponse(ProductBase):
 
 #cart system with redis
 class CartItem(BaseModel):
-    product_id: int
-    quantity: int
+    product_id: int 
+    quantity: int = Field(gt=0) #Input int harus lebih dari 0
 
 # Order Item
 class OrderItemResponse(BaseModel):
