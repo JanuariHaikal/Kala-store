@@ -35,7 +35,7 @@ services:
     volumes:
       - ./backend:/app
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-kala_user}:${POSTGRES_PASSWORD:-kalasecret123}@db:5432/${POSTGRES_DB:-kala_db}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-kala_user}:${POSTGRES_PASSWORD:-kalasecret123}@db:5432/${POSTGRES_DB:-kala_db}
       REDIS_URL: redis://redis:6379/0
     depends_on:
       db:

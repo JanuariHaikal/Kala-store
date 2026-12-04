@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker
 # Ambil URL dari environment variable Docker (atau pakai default lokal kalau kosong)
 SQLALCHEMY_DATABASE_URL = os.getenv(
     "DATABASE_URL", 
-    "postgresql://kala_admin:password_db_super_aman_123@db:5432/kala_ecommerce"
+    "postgresql+psycopg2://kala_admin:password_db_super_aman_123@db:5432/kala_ecommerce"
 )
 
 # Setup Engine Database
