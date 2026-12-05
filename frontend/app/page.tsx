@@ -18,7 +18,7 @@ async function getProducts() {
 
 export default async function Home() {
   const products = await getProducts();
-89
+
   return (
     <main className="min-h-screen bg-[#F9F9F9] text-gray-900 p-8 md:p-20">
       {/* Bagian Header Brand */}
@@ -33,7 +33,7 @@ export default async function Home() {
           <p className="text-gray-400 italic">Belum ada karya di etalase saat ini.</p>
         ) : (
           products.map((product: any) => (
-            <div key={product.id} className="group border border-gray-100 p-4 bg-white"> // check 
+            <div key={product.id} className="group border border-gray-100 p-4 bg-white"> {/* Kartu produk */}
               {/* Kotak Placeholder Foto Produk */}
               <div className="w-full aspect-[3/4] bg-gray-200 mb-5 flex items-center justify-center transition-colors duration-300 group-hover:bg-gray-200">
                 <span className="text-gray-400 text-xs tracking-widest">Visual</span>
@@ -46,7 +46,7 @@ export default async function Home() {
               </p>
               <p className="text-gray-900 font-medium">Rp {product.price}</p>
                 
-                {/* Tombol beli*/}
+              {/* Tombol beli*/}
               <AddToCartButton productId = {product.id}/>
             </div>
           ))
