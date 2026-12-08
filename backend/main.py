@@ -5,11 +5,19 @@ import schemas
 from database import engine, get_db
 import json
 from redis_client import redis_db
+from fastapi.middleware.cors import CORSMiddleware
 
 # Automate table creator in PostgreSQL
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Kala Store API", version="0.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:3000"
+                   "http://localhost:3000"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 @app.get("/")
 def read_root():
