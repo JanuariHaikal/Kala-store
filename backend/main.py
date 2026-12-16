@@ -45,7 +45,13 @@ def read_products(skip: int = 0, limit: int = 10, db: Session = Depends(get_db))
 
 # Endpoint 3: Cart system (redis)
 @app.post("/cart/{session_id}")
-def add_to_cart(session_id: str, item: schemas.CartItem):
+def add_to_cart(session_id: str, item: schemas.CartItem, db: Session = Depends(get_db)):
+    product = db.query(models.Product).filter(models.Product.id == item.product_id).first()
+
+    # Check product status in database
+    if not product:
+        raise HTTPException(status_code=404, detail=f"Product ID {item.product_id} not found")
+    
     cart_key = f"cart:{session_id}"
 
     # keep data from past condition
