@@ -5,11 +5,12 @@ class ProductBase(BaseModel):
     name: str
     description: Optional[str] = None
     price: float
-    stock: int = 0
 
 # Create & add new product
 class ProductCreate(ProductBase):
     pass
+    stock: int = Field(default=0, ge=0)
+    price: float = Field(gt=0)
 
 # add id from database to product api
 class ProductResponse(ProductBase):
