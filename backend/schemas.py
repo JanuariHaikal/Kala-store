@@ -5,6 +5,7 @@ class ProductBase(BaseModel):
     name: str
     description: Optional[str] = None
     price: float
+    stock: int = 0
 
 # Create & add new product
 class ProductCreate(ProductBase):
