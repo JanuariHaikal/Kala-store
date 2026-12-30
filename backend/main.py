@@ -95,9 +95,14 @@ def checkout(session_id: str, db: Session = Depends(get_db)):
     order_items_data = []
 
     # 1. Read prize value & validate data from database
-    for product_id_str, quantity in cart.items():
+    for product_id_str, quantity in sorted(cart.items(), key=lambda x: int(x[0])):
         product_id = int(product_id_str)
-        product = db.query(models.Product).filter(models.Product.id == product_id).first()
+        product = (
+            db.query(models.Product)
+            .filter(models.Product.id == product_id)
+            .with_for_update()
+            .first()
+        )
         
         if not product:
             raise HTTPException(status_code=404, detail=f"Product ID {product_id} not found")
