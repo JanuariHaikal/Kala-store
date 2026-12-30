@@ -1,11 +1,18 @@
-from fastapi import FastAPI, Depends, HTTPException
+from fastapi import FastAPI, Depends, HTTPException, Header
 from sqlalchemy.orm import Session
-import models
-import schemas
 from database import engine, get_db
-import json
 from redis_client import redis_db
 from fastapi.middleware.cors import CORSMiddleware
+from dotenv import load_dotenv
+import models
+import schemas
+import json
+import os
+import secrets
+
+load_dotenv()
+#APIs key
+ADMIN_API_KEY = os.getenv("ADMIN_API_KEY")
 
 # Automate table creator in PostgreSQL
 models.Base.metadata.create_all(bind=engine)
@@ -16,15 +23,26 @@ app.add_middleware(
     allow_origins=["http://127.0.0.1:3000",
                    "http://localhost:3000"],
     allow_methods=["GET", "POST"],
-    allow_headers=["Content-Type"],
+    allow_headers=["Content-Type", "X-API-Key"],
 )
+
+#Dependency: only admin can add product
+def verify_admin(x_api_key: str | None = Header(default=None)) :
+    if not ADMIN_API_KEY :
+        raise HTTPException(status_code=500, detail="Server API key is not configured")
+    if not x_api_key or not secrets.compare_digest(x_api_key, ADMIN_API_KEY):
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
 
 @app.get("/")
 def read_root():
     return {"brand": "Kala", "status": "online"}
 
 # Endpoint 1: Add new product
-@app.post("/products/", response_model=schemas.ProductResponse)
+@app.post(
+        "/products/",
+        response_model=schemas.ProductResponse,
+        dependencies =[Depends(verify_admin)]
+    )
 def create_product(product: schemas.ProductCreate, db: Session = Depends(get_db)):
     db_product = models.Product(
         name=product.name,
@@ -100,7 +118,7 @@ def checkout(session_id: str, db: Session = Depends(get_db)):
         product = (
             db.query(models.Product)
             .filter(models.Product.id == product_id)
-            .with_for_update()
+            .with_for_update() #lock product rows
             .first()
         )
         
