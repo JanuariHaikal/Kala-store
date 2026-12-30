@@ -120,8 +120,7 @@ def checkout(session_id: str, db: Session = Depends(get_db)):
     # 2. Create order
     db_order = models.Order(session_id=session_id, total_price=total_price)
     db.add(db_order)
-    db.commit()
-    db.refresh(db_order)
+    db.flush() 
 
     # 3. Write product to order
     for item_data in order_items_data:
